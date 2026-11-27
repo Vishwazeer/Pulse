@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B0D10"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.035">
+    <path d="M0 150H1200M0 174H1200M0 198H1200M0 222H1200M0 246H1200M0 270H1200M0 294H1200M0 318H1200M0 342H1200M0 366H1200M0 390H1200M0 414H1200M0 438H1200M0 462H1200M0 486H1200M0 510H1200"/>
+  </g>
+  <g transform="translate(96 120) scale(4)">
+    <rect x="1.75" y="1.75" width="20.5" height="20.5" rx="5.25" stroke="#E6EAEE" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M4 13.5h4.25l1.6-5.25 2.9 9.5 1.9-6.25 1.05 2h4.3" stroke="#2DD4BF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="96" y="330" fill="#E6EAEE" font-family="Inter, Helvetica, Arial, sans-serif" font-size="84" font-weight="600" letter-spacing="-1.5">Pulse</text>
+  <text x="96" y="392" fill="#9AA4AE" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34">A million log lines. Not one dropped frame.</text>
+  <text x="96" y="520" fill="#5F6B76" font-family="JetBrains Mono, Menlo, monospace" font-size="22">1M-row log explorer</text>
+  <g font-family="JetBrains Mono, Menlo, monospace" font-size="20" fill="#2DD4BF">
+    <text x="820" y="520">60 fps</text>
+  </g>
+</svg>

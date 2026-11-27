@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse, a 1M-row log explorer</title>
+    <meta name="description" content="A million log lines. Not one dropped frame. A virtualized, worker-powered log explorer with live tail, regex search and a performance lab." />
+    <meta name="theme-color" content="#0B0D10" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pulse, a 1M-row log explorer" />
+    <meta property="og:description" content="A million log lines. Not one dropped frame." />
+    <meta property="og:image" content="/og.svg" />
+    <meta property="og:url" content="https://pulse-vishwajeet.vercel.app" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pulse, a 1M-row log explorer" />
+    <meta name="twitter:description" content="A million log lines. Not one dropped frame." />
+    <script>
+      try {
+        var t = localStorage.getItem('pulse-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Pulse needs JavaScript: it generates and searches a million log lines in your browser.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

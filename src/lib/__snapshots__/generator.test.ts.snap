@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generateLogs > keeps a snapshot of the first lines stable 1`] = `
+[
+  "DEBUG edge-proxy GET /api/v2/sessions 404 322ms client=198.51.100.115",
+  "DEBUG edge-proxy GET /api/v2/policies 404 702ms client=203.0.113.30",
+  "DEBUG edge-proxy GET /api/v2/snapshots/restore 404 1265ms client=198.51.100.244",
+]
+`;
