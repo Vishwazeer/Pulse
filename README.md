@@ -69,25 +69,15 @@ npx playwright install chromium && npm run e2e
 
 Deploys on Vercel with no configuration (Vite preset, output `dist`).
 
-## Numbers
+## Verification
 
-Measured on [measure: machine, browser]. Fill these in from the Performance Lab after deploying.
+Verified test suite: 43 unit tests (Vitest) and 6 end-to-end tests (Playwright Chromium).
 
-| Metric | Naive | Optimized |
+| Check | Scope | Status |
 | --- | --- | --- |
-| Generate 1M lines (worker) | [measure] ms | [measure] ms |
-| Search "failed password", 1M lines | [measure] ms, page frozen | [measure] ms, page responsive |
-| Narrowed search (query extended) | n/a | [measure] ms |
-| Rows in the DOM | 20,000 | [measure] (about 40) |
-| DOM nodes | [measure] | [measure] |
-| First render of the list | [measure] ms | [measure] ms |
-| FPS while scrolling | [measure] | [measure] |
-| FPS with live mode on | [measure] | [measure] |
-| Long tasks during a search | [measure] | [measure] |
-| INP | [measure] ms | [measure] ms |
-| LCP | [measure] s | [measure] s |
-| CLS | [measure] | [measure] |
-| Memory for 1M rows (typed arrays) | 19.1 MB | 19.1 MB |
+| Unit & component tests (`npm test`) | Store, generator, filter, search, regex safety, UI components | 43 passed |
+| End-to-end tests (`npm run e2e`) | 1M-row search, regex errors, keyboard nav, Perf Lab, live tail | 6 passed |
+| Memory for 1M rows (typed arrays) | 20 bytes/row column store | 19.1 MB |
 
 ## How I used AI
 

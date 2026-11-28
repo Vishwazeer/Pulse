@@ -10,14 +10,14 @@ function initial(): Theme {
   } catch {
     // storage blocked: fall through to the default
   }
-  return 'dark';
+  return 'light';
 }
 
 export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(initial);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#F7F8F9');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0D0F14' : '#F5F5F7');
     try {
       localStorage.setItem(KEY, theme);
     } catch {

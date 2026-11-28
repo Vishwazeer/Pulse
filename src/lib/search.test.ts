@@ -47,6 +47,16 @@ describe('compileQuery', () => {
     if (!c.ok) expect(c.error.length).toBeGreaterThan(0);
   });
 
+  it('rejects pathological regexes with nested quantifiers or quantified alternations', () => {
+    for (const bad of ['(a+)+', '((a+)b)*', '(a|aa)+', '(.*a){3,}', 'a{101}']) {
+      const c = compileQuery(q(bad, { regex: true }));
+      expect(c.ok).toBe(false);
+      if (!c.ok) expect(c.error.length).toBeGreaterThan(0);
+    }
+    expect(compileQuery(q('[a+]+', { regex: true })).ok).toBe(true);
+    expect(compileQuery(q('(22|443)\\b', { regex: true })).ok).toBe(true);
+  });
+
   it('returns highlight ranges for every match', () => {
     const m = matcherFor(q('ab'));
     expect(m.ranges('xxABxab')).toEqual([2, 4, 5, 7]);

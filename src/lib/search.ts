@@ -24,8 +24,103 @@ export const EMPTY_QUERY: Query = { text: '', regex: false, caseSensitive: false
 export const OPEN_FILTER: Filter = { sevMask: ALL_SEVERITIES_MASK, srcMask: ALL_SOURCES_MASK };
 
 export const MAX_QUERY_LENGTH = 256;
+export const MAX_QUANTIFIER_BOUND = 100;
 /** Highlights per line are capped; a regex like `.` would otherwise mark every character. */
 export const MAX_RANGES = 32;
+
+interface GroupFrame {
+  hasQuantifier: boolean;
+  hasAlternation: boolean;
+}
+
+/**
+ * Rejects regex patterns prone to catastrophic backtracking (nested quantifiers,
+ * quantified alternations, or oversized bounded repetitions) before compilation.
+ */
+function checkRegexSafety(pattern: string): string | null {
+  const stack: GroupFrame[] = [];
+  let inClass = false;
+  let lastClosedGroup: GroupFrame | null = null;
+
+  const markQuantifier = (): string | null => {
+    if (lastClosedGroup) {
+      if (lastClosedGroup.hasQuantifier) return 'Regex is too complex (nested quantifiers)';
+      if (lastClosedGroup.hasAlternation) return 'Regex is too complex (quantified alternation)';
+    }
+    const top = stack[stack.length - 1];
+    if (top) top.hasQuantifier = true;
+    lastClosedGroup = null;
+    return null;
+  };
+
+  for (let i = 0; i < pattern.length; i++) {
+    const ch = pattern[i];
+    if (ch === '\\') {
+      i++;
+      lastClosedGroup = null;
+      continue;
+    }
+    if (inClass) {
+      if (ch === ']') inClass = false;
+      continue;
+    }
+    if (ch === '[') {
+      inClass = true;
+      lastClosedGroup = null;
+      continue;
+    }
+    if (ch === '(') {
+      stack.push({ hasQuantifier: false, hasAlternation: false });
+      lastClosedGroup = null;
+      continue;
+    }
+    if (ch === ')') {
+      lastClosedGroup = stack.pop() ?? null;
+      if (lastClosedGroup && stack.length > 0 && lastClosedGroup.hasQuantifier) {
+        stack[stack.length - 1].hasQuantifier = true;
+      }
+      continue;
+    }
+    if (ch === '|') {
+      const top = stack[stack.length - 1];
+      if (top) top.hasAlternation = true;
+      lastClosedGroup = null;
+      continue;
+    }
+    if (ch === '*' || ch === '+') {
+      const err = markQuantifier();
+      if (err) return err;
+      continue;
+    }
+    if (ch === '?') {
+      const prev = i > 0 ? pattern[i - 1] : '';
+      if (prev !== '*' && prev !== '+' && prev !== '}' && prev !== '?') {
+        lastClosedGroup = null;
+      }
+      continue;
+    }
+    if (ch === '{') {
+      const m = /^\{(\d+)(?:,(\d*))?\}/.exec(pattern.slice(i));
+      if (m) {
+        const min = Number(m[1]);
+        const max = m[2] === undefined ? min : m[2] === '' ? Infinity : Number(m[2]);
+        if (min > MAX_QUANTIFIER_BOUND || (Number.isFinite(max) && max > MAX_QUANTIFIER_BOUND)) {
+          return `Regex quantifier exceeds ${MAX_QUANTIFIER_BOUND} repetitions`;
+        }
+        if (max > 1) {
+          const err = markQuantifier();
+          if (err) return err;
+        } else {
+          lastClosedGroup = null;
+        }
+        i += m[0].length - 1;
+        continue;
+      }
+    }
+    lastClosedGroup = null;
+  }
+  return null;
+}
 
 export interface Matcher {
   test(s: string): boolean;
@@ -58,6 +153,10 @@ export function compileQuery(q: Query): CompileResult {
   const text = q.text;
   if (text.length === 0) return { ok: true, matcher: null };
   if (text.length > MAX_QUERY_LENGTH) return { ok: false, error: `Query is longer than ${MAX_QUERY_LENGTH} characters` };
+  if (q.regex) {
+    const safetyError = checkRegexSafety(text);
+    if (safetyError) return { ok: false, error: safetyError };
+  }
   const flags = q.caseSensitive ? '' : 'i';
   const source = q.regex ? text : escapeRegExp(text);
   let single: RegExp;
