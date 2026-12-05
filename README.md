@@ -4,7 +4,7 @@
 
 Pulse is a log explorer that generates, searches and tails 1,000,000 security log lines in the browser. A Web Worker owns the search, a virtualized list renders only the rows on screen, and a built-in Performance Lab lets you switch the optimizations off and watch the frame rate collapse.
 
-- Live: https://pulse-vishwajeet.vercel.app (placeholder)
+- Live: https://pulse-livid-one.vercel.app
 - Code: https://github.com/Vishwazeer/pulse
 
 ## Features
